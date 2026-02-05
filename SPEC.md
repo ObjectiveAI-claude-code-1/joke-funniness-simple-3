@@ -1,0 +1,1 @@
+Score how funny a joke is. Name the function 'joke-funniness-simple-3'.
