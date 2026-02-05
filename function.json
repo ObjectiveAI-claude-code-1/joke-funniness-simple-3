@@ -1,0 +1,40 @@
+{
+  "type": "scalar.function",
+  "description": "Scores how funny a joke is. Returns a value between 0 (not funny) and 1 (hilarious).",
+  "input_schema": {
+    "type": "object",
+    "description": "Input for scoring joke funniness",
+    "properties": {
+      "joke": {
+        "type": "string",
+        "description": "The joke text to evaluate for funniness"
+      }
+    },
+    "required": [
+      "joke"
+    ]
+  },
+  "tasks": [
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": {
+            "$starlark": "'Rate how funny the following joke is:\\n\\n\"' + input['joke'] + '\"\\n\\nSelect the option that best describes the funniness of this joke.'"
+          }
+        }
+      ],
+      "responses": [
+        "not funny",
+        "slightly funny",
+        "moderately funny",
+        "very funny",
+        "hilarious"
+      ],
+      "output": {
+        "$starlark": "output['scores'][0] * 0.0 + output['scores'][1] * 0.25 + output['scores'][2] * 0.5 + output['scores'][3] * 0.75 + output['scores'][4] * 1.0"
+      }
+    }
+  ]
+}

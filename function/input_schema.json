@@ -1,1 +1,11 @@
-null
+{
+  "type": "object",
+  "description": "Input for scoring joke funniness",
+  "properties": {
+    "joke": {
+      "type": "string",
+      "description": "The joke text to evaluate for funniness"
+    }
+  },
+  "required": ["joke"]
+}
